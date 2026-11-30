@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!public/
+!public/**
+!offline-server/
+!offline-server/bin/
+!offline-server/bin/server-*

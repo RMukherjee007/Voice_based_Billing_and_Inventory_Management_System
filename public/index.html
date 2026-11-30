@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214e47">
+  <title>Dukaan Hisaab · Shop counter</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div class="strip"><span id="network">Local ledger</span><span id="date"></span></div>
+    <div class="bar">
+      <a class="brand" href="#bill"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Dukaan Hisaab</a>
+      <nav aria-label="Workspace"><a href="#bill">Bill</a><a href="#stock">Stock</a><a href="#sales">Sales</a></nav>
+      <button id="guide">Voice guide</button>
+    </div>
+  </header>
+  <main>
+    <section class="voice" aria-labelledby="voiceTitle">
+      <svg class="ribbon ribbon-left" aria-hidden="true" viewBox="0 0 460 235" focusable="false">
+        <defs><path id="order-path" d="M-20 136 C80 109 142 170 198 137 C257 99 248 31 204 28 C156 24 143 86 173 127 C211 181 299 207 470 230"/></defs>
+        <use href="#order-path"/>
+        <text><textPath href="#order-path" startOffset="2%">do kilo sugar · two packets of Maggi · aadha kilo cheeni · confirm bill</textPath></text>
+      </svg>
+      <svg class="ribbon ribbon-right" aria-hidden="true" viewBox="0 0 410 175" focusable="false">
+        <defs><path id="stock-path" d="M-30 167 C73 152 109 100 184 89 S333 89 447 15"/></defs>
+        <use href="#stock-path"/>
+        <text><textPath href="#stock-path" startOffset="4%">How much sugar do we have? · बिल पक्का · आज का हिसाब बताओ</textPath></text>
+      </svg>
+      <div class="voice-body">
+        <div class="eyebrow" id="title">Billing counter</div>
+        <h1 id="voiceTitle"><span>Speak the items,</span> <em>build the bill.</em></h1>
+        <p id="voiceTip">Try “two packets of Maggi and half a kilo of sugar.”</p>
+        <div class="controls">
+          <button id="mic" class="mic" aria-pressed="false">Start recording</button>
+          <label class="language"><span class="sr">Voice language</span>
+            <select id="lang"><option value="en-IN">English · India</option><option value="hi-IN">हिन्दी / Hinglish</option></select>
+          </label>
+        </div>
+        <div id="captions" class="captions" hidden>
+          <span class="caption-label">Live captions</span>
+          <p id="captionText" dir="auto" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </div>
+    </section>
+    <div class="counter">
+      <div class="feedback" role="status" id="feedback">Counter ready.</div>
+      <div id="reviewButtons" hidden><button type="button" data-review="yes">Use this reading</button> <button type="button" data-review="no">Discard</button></div>
+      <div class="desk"><section id="workspace"></section><aside id="aside"></aside></div>
+    </div>
+  </main>
+  <dialog id="dialog"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="close" aria-label="Close dialog">×</button></div><div id="dialogBody"></div></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

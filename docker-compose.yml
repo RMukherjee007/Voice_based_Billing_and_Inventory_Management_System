@@ -1,0 +1,7 @@
+services:
+  counter:
+    build:
+      context: .
+      network: none
+    ports:
+      - "3000:8080"
