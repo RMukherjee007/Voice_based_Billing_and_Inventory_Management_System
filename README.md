@@ -1,4 +1,4 @@
-# Dukaan Hisaab
+# Voice_based_Billing_and_Inventory_Management_System
 
 A voice-first billing counter for small kirana stores. Theme: **Livelihoods and small business**. Bills, product quantities and the dashboard use a device-local ledger.
 
